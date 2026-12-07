@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Data Structures Revision</title>
+<meta name="description" content="Revision site for data structures and algorithms in Java: step-by-step walkthroughs, concept, tracing, theory and coding questions, and a mock exam.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="site.css"></head><body>
+<header class="top"><a href="#home">Data Structures Revision</a><nav aria-label="Chapters"><a href="#intro">Big-O</a><a href="#stack">Stack</a><a href="#queue">Queue</a><a href="#recursion">Recursion</a><a href="#linked-list">Linked list</a><a href="#trees">Trees</a><a href="#sorting">Sorting</a><a href="#exam">Mock exam</a></nav></header>
+<main>
+<div class="page" id="home">
+<div class="band"><div class="in">
+<h1>Data structures and algorithms, step by step</h1>
+<p>Read the idea, watch it happen one step at a time beside the Java code, then test yourself. Everything follows your lecture slides.</p>
+<div class="hgrid">
+<figure class="hero"><svg role="img" aria-label="Seven number tiles arranged as a data structure"></svg><figcaption class="hcap">The same seven numbers as a binary search tree</figcaption></figure>
+<nav class="toc" aria-label="Chapters">
+<a href="#intro" data-h="intro"><b>Introduction and Big-O</b><span>ADT, counting loops, complexity</span><em data-tally="intro"></em></a>
+<a href="#stack" data-h="stack"><b>Stack</b><span>Push and pop, postfix, prefix</span><em data-tally="stack"></em></a>
+<a href="#queue" data-h="queue"><b>Queue</b><span>Circular array, simulation</span><em data-tally="queue"></em></a>
+<a href="#recursion" data-h="recursion"><b>Recursion</b><span>Base case, factorial, Fibonacci</span><em data-tally="recursion"></em></a>
+<a href="#linked-list" data-h="linked-list"><b>Linked list</b><span>Insert, remove, linked stack and queue</span><em data-tally="linked-list"></em></a>
+<a href="#trees" data-h="trees"><b>Trees</b><span>Traversal, BST, AVL, B-tree</span><em data-tally="trees"></em></a>
+<a href="#sorting" data-h="sorting"><b>Sorting</b><span>Selection, heap, insertion, quick, merge, Shell</span><em data-tally="sorting"></em></a>
+<a href="#exam"><b>Mock exam</b><span>A new mixed paper each time</span><em>concept and coding</em></a>
+</nav>
+</div></div></div>
+<div class="how">
+<div><h2>Follow the steps</h2><p>Press Next step to move through each walkthrough. Type your own values to make a new example, and open “How to write this in the exam” to see the working as a table.</p></div>
+<div><h2>Answer, then check</h2><p>Each topic ends with concept, tracing, theory and coding questions. Most tracing questions can open a walkthrough of their own answer.</p></div>
+<div><h2>Practise on paper too</h2><p>For coding questions, write the method first and only then open the model answer. Tick the points you had. Your progress is kept in this browser only.</p></div>
+</div>
+</div>
+
+<div class="page" id="intro" hidden>
+<div class="band"><div class="in"><h1>Introduction and Big-O</h1><p>What a data structure is, and how to say how good an algorithm is without using a clock.</p></div></div>
+<div class="chap"><nav class="rail" aria-label="In this chapter"></nav><div>
+
+<section id="intro-ds" data-nav="Data structures and ADT"><h2>Data structures and abstract data types</h2>
+<div class="cols"><div>
+<p>A <b>data structure</b> is a particular way of storing and organising data in the computer. The structure you choose decides which operations are easy.</p>
+<h3>Operations</h3>
+<ul><li><b>Traversing:</b> access every record at least once</li><li><b>Searching:</b> find a record using its key</li><li><b>Insertion:</b> add a new record</li><li><b>Deletion:</b> remove a record</li></ul>
+<p>Updating, sorting and merging are combinations of these.</p>
+</div><div>
+<p>An <b>abstract data type (ADT)</b> says <b>what</b> data is stored and <b>what</b> operations it has. It does not say <b>how</b>. In Java an ADT is usually an <code>interface</code>, and a class does the work.</p>
+<div data-code="stackI"></div>
+<p>This is the stack ADT. ArrayStack and LinkedStack both implement it in different ways, and the user cannot tell which one is inside.</p>
+</div></div>
+<div class="scroll"><table class="data"><thead><tr><th>Structure</th><th>Main idea</th><th>Everyday example</th></tr></thead><tbody>
+<tr><td>Array</td><td>Fixed cells reached by index; one or more dimensions</td><td>Numbered lockers</td></tr>
+<tr><td>Linked list</td><td>Nodes joined by links; the size can change</td><td>A treasure hunt: each clue leads to the next</td></tr>
+<tr><td>Stack</td><td>Add and remove at the top. LIFO</td><td>A pile of plates</td></tr>
+<tr><td>Queue</td><td>Add at the rear, remove at the front. FIFO</td><td>Waiting for a bus</td></tr>
+<tr><td>Tree</td><td>Data in a hierarchy</td><td>Folders on a computer</td></tr>
+<tr><td>Graph</td><td>Like a tree, but relationships go in any direction</td><td>Roads between towns</td></tr>
+</tbody></table></div>
+<div class="runner" data-topic="intro" data-sub="ds"></div></section>
+
+<section id="intro-analysis" data-nav="Analysing an algorithm"><h2>Analysing an algorithm</h2>
+<div class="cols"><div>
+<p>An algorithm is a list of steps that turns an input into an output. Data structure + algorithm = program.</p>
+<p>We count the <b>number of operations</b>, not the seconds. A faster computer changes the seconds but never the count.</p>
+</div><div>
+<ul><li><b>Effectiveness:</b> easy to understand and trace, with well-organised steps</li><li><b>Correctness:</b> the output is what was required</li><li><b>Termination:</b> it ends as planned, not because of an infinite loop or lack of memory</li></ul>
+</div></div>
+<h3>Best, average and worst case</h3>
+<p class="prose">The same algorithm can be quick or slow depending on the data. Try the three cases below.</p>
+<div class="player" data-p="search"></div>
+<div class="scroll"><table class="data"><thead><tr><th>Case</th><th>Linear search</th><th>f(n)</th></tr></thead><tbody><tr><td>Best</td><td>The item is in the first position</td><td>1</td></tr><tr><td>Average</td><td>The item can be anywhere, with equal chance</td><td>(n + 1)/2</td></tr><tr><td>Worst</td><td>The item is last, or not there</td><td>n</td></tr></tbody></table></div>
+<p class="prose">We usually report the worst case. It is a promise: the algorithm will never be slower than this. The average is more useful but harder to find.</p>
+<div class="runner" data-topic="intro" data-sub="analysis"></div></section>
+
+<section id="intro-loops" data-nav="Counting loops"><h2>Counting loops</h2>
+<div class="prose"><p>With no loop, f(n) depends on the number of statements. With a loop, it depends on how many times the loop runs. So first look at <b>how the control variable changes</b>.</p></div>
+<div class="scroll"><table class="data"><thead><tr><th>Loop</th><th>What you see</th><th>f(n)</th><th>Big-O</th></tr></thead><tbody>
+<tr><td>Linear</td><td><code>i = i + 1</code> or <code>i = i + 2</code></td><td>n, or n/2</td><td>O(n)</td></tr>
+<tr><td>Logarithmic</td><td><code>i = i * 2</code> or <code>i = i / 2</code></td><td>log₂n</td><td>O(log₂n)</td></tr>
+<tr><td>Linear logarithmic</td><td>outer adds, inner multiplies</td><td>n log₂n</td><td>O(n log₂n)</td></tr>
+<tr><td>Dependent quadratic</td><td>inner test uses the outer variable: <code>j &lt;= i</code></td><td>n(n + 1)/2</td><td>O(n²)</td></tr>
+<tr><td>Quadratic</td><td>both add, inner goes to n</td><td>n²</td><td>O(n²)</td></tr>
+</tbody></table></div>
+<p class="prose">For nested loops: iterations = outer loop iterations × inner loop iterations.</p>
+<div class="player" data-p="loops"></div>
+<div class="runner" data-topic="intro" data-sub="loops"></div></section>
+
+<section id="intro-bigo" data-nav="Big-O notation"><h2>Big-O notation</h2>
+<div class="cols"><div>
+<h3>From f(n) to Big-O in two steps</h3>
+<ol><li>Set the coefficient of every term to 1.</li><li>Keep the largest term and discard the others.</li></ol>
+<p>f(n) = 8n³ − 57n² + 832n − 248<br>becomes n³ − n² + n − 1<br>becomes n³, so it is <b>O(n³)</b>.</p>
+</div><div>
+<h3>The order to memorise</h3>
+<p><b>O(1) &lt; O(log₂n) &lt; O(n) &lt; O(n log₂n) &lt; O(n²) &lt; O(n³)</b></p>
+<ul><li>O(1): no loop</li><li>O(log₂n): binary search</li><li>O(n): linear search</li><li>O(n log₂n): merge, heap, quick sort (average)</li><li>O(n²): bubble, selection, insertion sort</li></ul>
+</div></div>
+<div class="player" data-growth></div>
+<h3>The step count method</h3>
+<p class="prose">Count how many times each line runs, add them up, then simplify. Watch the while line: it runs one more time than its body.</p>
+<div class="player" data-p="steps"></div>
+<div class="tip"><p><b>Time calculations.</b> Time = number of steps × time for one step. For n = 256 and 1 microsecond a step, O(n²) takes 256² = 65 536 microseconds, which is about 65 milliseconds. Remember 1 second = 1000 milliseconds = 1 000 000 microseconds.</p></div>
+<div class="runner" data-topic="intro" data-sub="bigo"></div></section>
+
+<section id="intro-all" data-nav="All questions"><h2>Chapter test</h2><div class="runner" data-topic="intro"></div></section>
+</div></div></div>
+
+<div class="page" id="stack" hidden>
+<div class="band"><div class="in"><h1>Stack</h1><p>A linear list that can only be touched at one end, the top. The last item in is the first item out (LIFO).</p><p class="key"><span><i class="kp"></i>acting now</span><span><i class="kr"></i>being compared</span><span><i class="kw"></i>finished or returned</span></p></div></div>
+<div class="chap"><nav class="rail" aria-label="In this chapter"></nav><div>
+
+<section id="stack-ops" data-nav="Push, pop and peek"><h2>Push, pop and peek on an array</h2>
+<div class="cols"><div>
+<h3>To push an item</h3>
+<ol><li>Check if the array is full (size equals the array length). If it is, make an array of double the size and copy everything.</li><li>Put the item in cell <code>size</code>, the next free cell.</li><li>Add 1 to size.</li></ol>
+<h3>To peek</h3>
+<ol><li>Check that the stack is not empty.</li><li>Return cell <code>size - 1</code>. Change nothing.</li></ol>
+</div><div>
+<h3>To pop an item</h3>
+<ol><li>Check that the stack is not empty. If it is, throw an exception (underflow).</li><li>Subtract 1 from size.</li><li>Take the item in cell <code>size</code>, then set that cell to null.</li><li>Return the item.</li></ol>
+<h3>Why is the bottom at index 0?</h3>
+<p>Then the top is at the end of the used cells and no other item has to move. If the top was at index 0, every push and pop would shift the whole array.</p>
+</div></div>
+<div class="player" data-p="stack"></div>
+<details class="full"><summary>The whole ArrayStack class in Java</summary><div data-code="stackNew,stackPush,stackPop,stackPeek,stackEmpty"></div></details>
+<h3>Where stacks are used</h3>
+<div class="scroll"><table class="data"><tbody><tr><td>Reversing data</td><td>Reverse a list, convert decimal to binary</td></tr><tr><td>Parsing data</td><td>Translate a source program to machine language</td></tr><tr><td>Postponing data usage</td><td>Convert and evaluate expressions</td></tr><tr><td>Backtracking</td><td>Computer games, decision analysis, expert systems</td></tr></tbody></table></div>
+<div class="player" data-p="binary"></div>
+<div class="runner" data-topic="stack" data-sub="ops"></div></section>
+
+<section id="stack-notation" data-nav="Infix, prefix, postfix"><h2>Infix, prefix and postfix</h2>
+<div class="cols"><div>
+<div class="scroll"><table class="data mono"><thead><tr><th>Form</th><th>Operator is</th><th>Example</th></tr></thead><tbody><tr><td>Infix</td><td>between the operands</td><td>A + B</td></tr><tr><td>Prefix</td><td>before the operands</td><td>+ A B</td></tr><tr><td>Postfix</td><td>after the operands</td><td>A B +</td></tr></tbody></table></div>
+<p>People write infix, which needs priority rules and brackets. A compiler changes it to postfix or prefix, which need neither.</p>
+</div><div>
+<h3>The hand method</h3>
+<ol><li>Put brackets round every operation. * and / come before + and −.</li><li>Start from the innermost bracket. Move its operator to the closing bracket for postfix, or to the opening bracket for prefix.</li><li>Remove all the brackets.</li></ol>
+</div></div>
+<div class="player" data-p="hand"></div>
+<div class="scroll"><table class="data mono"><thead><tr><th>Infix</th><th>Prefix</th><th>Postfix</th></tr></thead><tbody><tr><td>A+B*C</td><td>+A*BC</td><td>ABC*+</td></tr><tr><td>(A+B)/(C-D)</td><td>/+AB-CD</td><td>AB+CD-/</td></tr><tr><td>(A+B)*C</td><td>*+ABC</td><td>AB+C*</td></tr><tr><td>A/B-C/D</td><td>-/AB/CD</td><td>AB/CD/-</td></tr><tr><td>A+B-C*D</td><td>-+AB*CD</td><td>AB+CD*-</td></tr></tbody></table></div>
+<div class="runner" data-topic="stack" data-sub="notation"></div></section>
+
+<section id="stack-postfix" data-nav="Infix to postfix"><h2>Infix to postfix with a stack</h2>
+<div class="cols"><div>
+<p>The stack holds operators that are waiting. Read the infix expression from left to right.</p>
+<ol><li><b>Operand:</b> copy it to the output.</li><li><b>Operator:</b> while the top of the stack has greater or equal priority, pop it to the output. Then push the new operator.</li><li><b>( :</b> push it.</li><li><b>) :</b> pop to the output until you see (. Remove the ( and write neither bracket.</li><li><b>End of input:</b> pop everything to the output.</li></ol>
+</div><div>
+<p>Your slides also give the rule as numbers. Pop while the <b>stack</b> number of the top is larger than the <b>input</b> number of the new symbol.</p>
+<div class="scroll"><table class="data mono"><thead><tr><th>Operator</th><th>On the stack</th><th>As input</th></tr></thead><tbody><tr><td>)</td><td>–</td><td>0</td></tr><tr><td>(</td><td>0</td><td>5</td></tr><tr><td>+ −</td><td>2</td><td>1</td></tr><tr><td>* /</td><td>4</td><td>3</td></tr></tbody></table></div>
+<p>As input ( has 5, so it is always pushed. On the stack it has 0, so nothing pops it except ).</p>
+</div></div>
+<div class="player" data-p="postfix"></div>
+<details class="full"><summary>The whole method in Java</summary><div data-code="prec,toPostfix"></div></details>
+<div class="runner" data-topic="stack" data-sub="postfix"></div></section>
+
+<section id="stack-eval" data-nav="Evaluate postfix"><h2>Evaluate a postfix expression</h2>
+<div class="cols"><div>
+<p>Now the stack holds <b>numbers</b>.</p>
+<ol><li>Start with an empty stack.</li><li><b>Operand:</b> push it.</li><li><b>Operator:</b> pop two values, apply the operator and push the result.</li><li>At the end the answer is the only value on the stack.</li></ol>
+</div><div class="tip"><p><b>Where marks are lost.</b> The first value popped is the <b>right</b> operand. For <code>8 2 -</code> you pop 2, then 8, and work out 8 − 2.</p><p>If an operator finds fewer than two values, or more than one value is left at the end, the postfix expression is malformed.</p></div></div>
+<div class="player" data-p="eval"></div>
+<details class="full"><summary>The whole method in Java</summary><div data-code="evalPostfix"></div></details>
+<div class="runner" data-topic="stack" data-sub="eval"></div></section>
+
+<section id="stack-prefix" data-nav="Infix to prefix"><h2>Infix to prefix with a stack</h2>
+<div class="cols"><div>
+<ol><li>Reverse the expression.</li><li><b>Operand:</b> copy it to the output.</li><li><b>) :</b> push it. It now opens a group.</li><li><b>Operator:</b> while the top has <b>higher</b> priority, pop it to the output. Then push.</li><li><b>( :</b> pop to the output until ). Remove the ).</li><li><b>End:</b> pop everything, then <b>reverse the output</b>.</li></ol>
+</div><div class="tip"><p><b>What is different from postfix?</b></p><p>Reverse at the start and at the end. The two brackets change roles. An operator of <b>equal</b> priority stays on the stack; in postfix it is popped.</p></div></div>
+<div class="player" data-p="prefix"></div>
+<details class="full"><summary>The whole method in Java</summary><div data-code="prec,toPrefix"></div></details>
+<div class="runner" data-topic="stack" data-sub="prefix"></div></section>
+
+<section id="stack-all" data-nav="All questions"><h2>Chapter test</h2><div class="runner" data-topic="stack"></div></section>
+</div></div></div>
+
+<div class="page" id="queue" hidden>
+<div class="band"><div class="in"><h1>Queue</h1><p>Items join at the rear and leave from the front. The first item in is the first item out (FIFO).</p><p class="key"><span><i class="kp"></i>acting now</span><span><i class="kr"></i>being compared</span><span><i class="kw"></i>finished or returned</span></p></div></div>
+<div class="chap"><nav class="rail" aria-label="In this chapter"></nav><div>
+
+<section id="queue-idea" data-nav="The idea"><h2>The idea of a queue</h2>
+<div class="scroll"><table class="data"><thead><tr><th>Operation</th><th>What it does</th><th>If the queue is empty</th></tr></thead><tbody><tr><td>enqueue</td><td>Insert an item at the rear</td><td>It becomes front and rear</td></tr><tr><td>dequeue</td><td>Delete and return the front item</td><td>Exception</td></tr><tr><td>getFront</td><td>Return the front item without deleting it</td><td>Exception</td></tr><tr><td>size</td><td>Return the number of items</td><td>0</td></tr></tbody></table></div>
+<div class="player" data-p="qidea"></div>
+<div class="runner" data-topic="queue" data-sub="idea"></div></section>
+
+<section id="queue-array" data-nav="Circular array"><h2>A queue in a circular array</h2>
+<div class="cols"><div>
+<p>A stack changes at one end only. A queue changes at both, so it needs two index variables, <b>front</b> and <b>rear</b>.</p>
+<p>When items leave, empty cells are left at the start. To use them again, the index after the last cell is 0. That is what <code>% objQ.length</code> does.</p>
+<h3>To enqueue</h3>
+<ol><li>If the queue is full, make a bigger array first.</li><li><code>rear = (rear + 1) % objQ.length</code></li><li>Store the item at rear.</li><li>Add 1 to size.</li></ol>
+</div><div>
+<h3>To dequeue</h3>
+<ol><li>If the queue is empty, throw an exception.</li><li>Keep the item at front and clear its cell.</li><li><code>front = (front + 1) % objQ.length</code></li><li>Subtract 1 from size and return the item.</li></ol>
+<h3>When the array is full</h3>
+<ol><li>Create an array of double the length.</li><li>Copy the items in queue order, starting from <b>front</b>.</li><li>Set front = 0 and rear = old length − 1.</li></ol>
+</div></div>
+<div class="player" data-p="queue"></div>
+<div class="tip"><p><b>Full or empty?</b> <code>front == (rear + 1) % length</code> is true when the queue is empty <b>and</b> when it is full. So the class keeps <code>size</code>: empty is size == 0, full is size == length.</p></div>
+<details class="full"><summary>The whole ArrayQueue class in Java</summary><div data-code="queueNew,queueEnq,queueGrow,queueDeq,queueFront,queueTests"></div></details>
+<div class="runner" data-topic="queue" data-sub="array"></div></section>
+
+<section id="queue-sim" data-nav="Simulation"><h2>Queue simulation</h2>
+<div class="cols"><div>
+<p>A simulation copies a real waiting line to find out how it performs, for example how long cars wait at a toll booth.</p>
+<p><b>Objects:</b> clients (cars), servers (booths) and a queue.</p>
+<p><b>Events:</b> a client arrives, a server begins serving, a server finishes serving.</p>
+</div><div>
+<h3>At every time t</h3>
+<ol><li>If it is time for the next arrival, create a client, add it to the queue and set the next arrival time.</li><li>For each server: if its client is finished, stop serving.</li><li>If that server is idle and the queue is not empty, remove a client and start serving it.</li></ol>
+</div></div>
+<p class="prose">In the slides the arrival and service times are random. Here you type them, so you can follow every event.</p>
+<div class="player" data-p="sim"></div>
+<p class="prose">The other application in your slides is <b>categorising data</b>: several queues rearrange the data into groups without changing the order inside each group.</p>
+<div class="runner" data-topic="queue" data-sub="sim"></div></section>
+
+<section id="queue-all" data-nav="All questions"><h2>Chapter test</h2><div class="runner" data-topic="queue"></div></section>
+</div></div></div>
+
+<div class="page" id="recursion" hidden>
+<div class="band"><div class="in"><h1>Recursion</h1><p>A method that calls itself, with a smaller problem each time, until the problem is small enough to answer at once.</p><p class="key"><span><i class="kp"></i>acting now</span><span><i class="kr"></i>being compared</span><span><i class="kw"></i>finished or returned</span></p></div></div>
+<div class="chap"><nav class="rail" aria-label="In this chapter"></nav><div>
+
+<section id="recursion-idea" data-nav="The two parts"><h2>The two parts of a recursive method</h2>
+<div class="cols"><div>
+<ul><li><b>Base case:</b> the answer is known at once. No more calls.</li><li><b>Recursive case:</b> the method calls itself with a value that is closer to the base case.</li></ul>
+<p>Each call waits for the next one. Java keeps the waiting calls on a <b>stack</b>, so the answers come back in reverse order.</p>
+</div><div>
+<h3>To write a recursive method</h3>
+<ol><li>Write down the rule, such as n! = n × (n − 1)!</li><li>Find the smallest input and its answer: 0! = 1. This is the base case.</li><li>Test for the base case first.</li><li>Otherwise call the method with the smaller input and combine the result.</li></ol>
+</div></div>
+<div data-code="fact"></div>
+<div class="tip"><p><b>If it never stops.</b> A missing base case, or a call that does not get closer to it, ends in <code>StackOverflowError</code>.</p></div>
+<div class="runner" data-topic="recursion" data-sub="idea"></div></section>
+
+<section id="recursion-trace" data-nav="Trace a call"><h2>Trace a recursive call</h2>
+<div class="cols"><div>
+<h3>On paper</h3>
+<ol><li>Write the first call in a box.</li><li>Inside, replace the parameters with their values. Draw an arrow down to the next call.</li><li>Stop at the base case and write its value.</li><li>Go back up. Write the returned value beside each arrow and finish the calculation in that box.</li></ol>
+</div><div>
+<h3>Three examples</h3>
+<p><b>jumlahKuasaDua(m, n)</b> adds m² + (m + 1)² + … + n². The base case is m = n.</p>
+<p><b>fact(n)</b> is n!. The base case is n = 0.</p>
+<p><b>power2(x, n)</b> is xⁿ. The base case is n = 0.</p>
+</div></div>
+<div class="player" data-p="recur"></div>
+<div class="cols"><div><h3>With a loop</h3><div data-code="sumSquaresLoop"></div></div><div><h3>With recursion</h3><div data-code="sumSquares"></div></div></div>
+<div class="runner" data-topic="recursion" data-sub="trace"></div></section>
+
+<section id="recursion-fib" data-nav="Fibonacci"><h2>Fibonacci: two calls each time</h2>
+<div class="prose"><p>0, 1, 1, 2, 3, 5, 8, 13, 21, 34, … Each number is the sum of the two before it: F₀ = 0, F₁ = 1, Fₙ = Fₙ₋₁ + Fₙ₋₂ for n &gt; 1.</p><p>One call makes two more, so the diagram is a tree. The left branch is finished completely before the right one starts.</p></div>
+<div class="player" data-p="fib"></div>
+<div class="runner" data-topic="recursion" data-sub="fib"></div></section>
+
+<section id="recursion-all" data-nav="All questions"><h2>Chapter test</h2><div class="runner" data-topic="recursion"></div></section>
+</div></div></div>
+
+<div class="page" id="linked-list" hidden>
+<div class="band"><div class="in"><h1>Linked list</h1><p>A chain of nodes. Each node holds data and a link to the next one, so you can insert and remove without shifting anything.</p><p class="key"><span><i class="kp"></i>acting now</span><span><i class="kr"></i>being compared</span><span><i class="kw"></i>finished or returned</span></p></div></div>
+<div class="chap"><nav class="rail" aria-label="In this chapter"></nav><div>
+
+<section id="linked-list-idea" data-nav="Nodes and links"><h2>Nodes and links</h2>
+<div class="cols"><div>
+<p>A node has two fields: the <b>data</b> and the <b>link</b>. The link refers to another node of the same class, so a node is called a <b>self-referential structure</b>.</p>
+<p>An <b>external link</b> (first, or pHead in the slides) refers to the first node. It is not a node and stores no data. When it is <code>null</code> the list is empty.</p>
+<p>The links between nodes are <b>internal links</b>. The last one is null.</p>
+</div><div><div data-code="llNode"></div></div></div>
+<div class="scroll"><table class="data"><thead><tr><th></th><th>Array</th><th>Linked list</th></tr></thead><tbody><tr><td>Reach item i</td><td>At once, by index</td><td>Walk from the first node</td></tr><tr><td>Insert or delete</td><td>Shift the items after it</td><td>Change a few links</td></tr><tr><td>Size</td><td>Fixed; unused cells are wasted</td><td>Grows and shrinks</td></tr><tr><td>Extra memory</td><td>None for each item</td><td>One link for each node</td></tr></tbody></table></div>
+<h3>General and restricted lists</h3>
+<p class="prose">In a <b>general</b> list you can insert and delete anywhere. It is random (no order) or ordered (arranged by a key). In a <b>restricted</b> list you work only at the ends: a queue is FIFO and a stack is LIFO.</p>
+<h3>A linked list stored in two arrays</h3>
+<div class="player" data-p="memory"></div>
+<div class="runner" data-topic="linked-list" data-sub="idea"></div></section>
+
+<section id="linked-list-types" data-nav="Types of list"><h2>Types of linked list</h2>
+<div class="stills">
+<figure><h3>Singly linked</h3><div class="stage" data-still="singly" data-alt="Four nodes linked in one direction, the last link is null"></div><p>One link to the next node. The last link is null. You can only go forwards.</p></figure>
+<figure><h3>Circularly linked</h3><div class="stage" data-still="circular" data-alt="Four nodes, the last links back to the first"></div><p>The last node links to the first. Every node can be reached from any node. To stop a search, remember where you started.</p></figure>
+<figure><h3>Doubly linked</h3><div class="stage" data-still="doubly" data-alt="Three nodes linked in both directions"></div><p>Each node links to its successor and its predecessor. You can go both ways, but each node needs two links.</p></figure>
+<figure><h3>With a dummy head node</h3><div class="stage" data-still="dummy" data-alt="An empty head node followed by three data nodes"></div><p>An extra first node with no data. There is always a node before the first real one, so there are fewer special cases.</p></figure>
+</div>
+<p class="prose">A <b>sequential list</b> is a list kept in an array, with an index for the last item.</p>
+<div class="runner" data-topic="linked-list" data-sub="types"></div></section>
+
+<section id="linked-list-ops" data-nav="Insert, remove, search"><h2>Insert, remove and search</h2>
+<div class="cols"><div>
+<h3>Insert at the beginning</h3><ol><li>Create the new node.</li><li>Link it to the old first node.</li><li>Move first to the new node.</li><li>Add 1 to size. If the list was empty, set last too.</li></ol>
+<h3>Insert at the end</h3><ol><li>If the list is empty, the new node is first and last.</li><li>Otherwise link last to the new node, then move last.</li></ol>
+<h3>Insert in the middle</h3><ol><li>Walk to the node <b>before</b> the position.</li><li>Keep the rest of the list in temp.</li><li>Link current to the new node.</li><li>Link the new node to temp.</li></ol>
+</div><div>
+<h3>Remove the first</h3><ol><li>Keep the first node in temp.</li><li>Move first to the next node.</li><li>If the list is now empty, set last to null.</li></ol>
+<h3>Remove the last</h3><ol><li>Walk to the node before last.</li><li>Move last to it and set its link to null.</li></ol>
+<h3>Remove from the middle</h3><ol><li>Walk to the node <b>before</b> the one to remove.</li><li>Make its link jump over that node.</li></ol>
+</div></div>
+<div class="tip"><p><b>Order matters.</b> Link the new node to the list first, and only then move the old link. If you do it the other way, the rest of the list is lost.</p></div>
+<div class="player" data-p="list"></div>
+<div class="scroll"><table class="data"><thead><tr><th>Operation</th><th>Big-O</th><th>Why</th></tr></thead><tbody><tr><td>addFirst, removeFirst</td><td>O(1)</td><td>Only first changes</td></tr><tr><td>addLast</td><td>O(1)</td><td>last tells us where the end is</td></tr><tr><td>removeLast</td><td>O(n)</td><td>We cannot step back from last</td></tr><tr><td>add, remove at an index; search</td><td>O(n)</td><td>We walk from first</td></tr></tbody></table></div>
+<details class="full"><summary>The whole MyLinkedList class in Java, with the methods your slides leave as exercises</summary><div data-code="llFields,llAddFirst,llAddLast,llAdd,llRemoveFirst,llRemoveLast,llRemove,llContains,llIndexOf,llLastIndexOf,llGet,llSet,llToString,llNode"></div></details>
+<div class="runner" data-topic="linked-list" data-sub="ops"></div></section>
+
+<section id="linked-list-linked" data-nav="Linked stack and queue"><h2>Stack and queue made of nodes</h2>
+<div class="prose"><p>An ArrayStack has to rebuild its array when it is full. A linked version never does: each push makes one more node.</p></div>
+<h3>LinkedStack</h3><p class="prose">The top is the <b>first</b> node, so push and pop are both O(1).</p>
+<div class="player" data-p="lstack"></div>
+<h3>LinkedQueue</h3><p class="prose">The slides use a circular doubly linked list with a dummy node called head. <code>head.next</code> is the front and <code>head.prev</code> is the rear, so both ends are reached at once.</p>
+<div class="player" data-p="lqueue"></div>
+<details class="full"><summary>LinkedStack and LinkedQueue in Java</summary><div data-code="lsNode,lsPush,lsPop,lsPeek"></div><div data-code="lqFields,lqEnq,lqDeq,lqFront"></div></details>
+<div class="runner" data-topic="linked-list" data-sub="linked"></div></section>
+
+<section id="linked-list-all" data-nav="All questions"><h2>Chapter test</h2><div class="runner" data-topic="linked-list"></div></section>
+</div></div></div>
+
+<div class="page" id="trees" hidden>
+<div class="band"><div class="in"><h1>Trees</h1><p>Data in a hierarchy. Start with the words, then traversal, then search trees that keep themselves balanced.</p><p class="key"><span><i class="kp"></i>acting now</span><span><i class="kr"></i>being compared</span><span><i class="kw"></i>finished or returned</span></p></div></div>
+<div class="chap"><nav class="rail" aria-label="In this chapter"></nav><div>
+
+<section id="trees-terms" data-nav="Tree words"><h2>The words used for trees</h2>
+<div class="prose"><p>A tree is a finite set of <b>nodes</b> joined by directed <b>branches</b>. There is exactly one path from the root to each node. If there are two paths to a node, or a circle, it is not a tree.</p></div>
+<div class="player" data-terms></div>
+<div class="scroll"><table class="data"><tbody><tr><td>Root</td><td>The first node. It has no parent</td></tr><tr><td>Parent, child</td><td>A parent has successor nodes; a child has a predecessor</td></tr><tr><td>Siblings</td><td>Nodes with the same parent</td></tr><tr><td>Leaf</td><td>A node with no children</td></tr><tr><td>Internal node</td><td>Not the root and not a leaf</td></tr><tr><td>Ancestor</td><td>Any node on the path from the node up to the root</td></tr><tr><td>Descendant</td><td>Any node on the paths below the node</td></tr><tr><td>Level</td><td>Length of the path from the root. The root is at level 0</td></tr><tr><td>Height</td><td>Maximum level + 1</td></tr></tbody></table></div>
+<div class="runner" data-topic="trees" data-sub="terms"></div></section>
+
+<section id="trees-types" data-nav="Binary trees"><h2>Binary trees</h2>
+<div class="cols"><div><p>In a <b>binary tree</b> no node has more than two subtrees. It may have zero, one or two. A null tree has no nodes.</p><ul><li><b>Complete:</b> all leaves are on the same level and every other node has two children.</li><li><b>Nearly complete:</b> only the last level is not full, and it is filled from the left.</li><li><b>Skewed:</b> every node has only a left child, or only a right child.</li></ul></div><div class="tip"><p>Your slides call the fully filled tree <b>complete</b>. Other books call that one <b>perfect</b> and use “complete” for what your slides call nearly complete. In this exam, use the slide words.</p></div></div>
+<div class="player" data-complete></div>
+<div class="runner" data-topic="trees" data-sub="types"></div></section>
+
+<section id="trees-expression" data-nav="Expression trees"><h2>Expression trees</h2>
+<div class="cols"><div><ul><li>Each leaf is an operand.</li><li>The root and the internal nodes are operators.</li><li>Each subtree is a subexpression.</li></ul></div><div><h3>To build one</h3><ol><li>Find the operation that is done <b>last</b>. It is the root.</li><li>Everything on its left makes the left subtree; everything on its right makes the right subtree.</li><li>Repeat inside each subtree until only operands are left.</li></ol></div></div>
+<p class="prose">The walkthrough builds the same tree in reading order, as in your slides.</p>
+<div class="player" data-p="etree"></div>
+<div class="runner" data-topic="trees" data-sub="expression"></div></section>
+
+<section id="trees-traversal" data-nav="Traversals"><h2>Preorder, inorder and postorder</h2>
+<div class="cols"><div><p>A traversal visits each node once and only once. The name tells you when the <b>root</b> is visited. Left always comes before right.</p></div><div><div class="scroll"><table class="data"><tbody><tr><td>Preorder</td><td><b>root</b> – left – right</td></tr><tr><td>Inorder</td><td>left – <b>root</b> – right</td></tr><tr><td>Postorder</td><td>left – right – <b>root</b></td></tr></tbody></table></div></div></div>
+<div class="player" data-p="trav"></div>
+<div class="tip"><p><b>Check your answer.</b> Preorder starts with the root. Postorder ends with the root. Inorder of a BST is in sorted order. The leaves appear in the same left-to-right order in all three.</p></div>
+<div class="runner" data-topic="trees" data-sub="traversal"></div></section>
+
+<section id="trees-bst" data-nav="BST: insert, search"><h2>Binary search tree: insert and search</h2>
+<div class="cols"><div><p>In a <b>binary search tree (BST)</b>, every key in the left subtree is less than the root, every key in the right subtree is greater than or equal to the root, and each subtree is itself a BST.</p><p>Check the whole subtree, not only the child. A key can be correct for its parent and wrong for the root.</p></div><div>
+<h3>To insert the first key</h3><ol><li>The tree is empty, so the key becomes the root.</li></ol>
+<h3>To insert more keys</h3><ol><li>Start at the root and compare.</li><li>Smaller: go left. Larger: go right.</li><li>Repeat until the link is null. Put the new key there. It is always a leaf.</li></ol></div></div>
+<div class="player" data-p="bst"></div>
+<p class="prose">The definition allows equal keys on the right, but the insert method in your slides refuses a key that is already there. The walkthrough does the same.</p>
+<details class="full"><summary>Node class, insert and search in Java</summary><div data-code="bstNode,bstInsert,bstSearch"></div></details>
+<div class="runner" data-topic="trees" data-sub="bst"></div></section>
+
+<section id="trees-bst-delete" data-nav="BST: delete"><h2>Binary search tree: delete</h2>
+<div class="scroll"><table class="data"><thead><tr><th>Case</th><th>The node has</th><th>What to do</th></tr></thead><tbody><tr><td>1</td><td>No children</td><td>Set the parent’s link to null</td></tr><tr><td>2</td><td>Only a right subtree</td><td>Attach the right subtree to the parent</td></tr><tr><td>3</td><td>Only a left subtree</td><td>Attach the left subtree to the parent</td></tr><tr><td>4</td><td>Two subtrees</td><td>Copy in the largest key of the left subtree <b>or</b> the smallest key of the right subtree, then delete that lower node</td></tr></tbody></table></div>
+<div class="tip"><p><b>Two correct answers for case 4.</b> The example in your slides uses the largest key on the left (inorder predecessor). The slide code uses the smallest key on the right (inorder successor). Both give a valid BST. Learn both, and say which one you use.</p></div>
+<div class="player" data-p="bstdel"></div>
+<details class="full"><summary>The whole delete method in Java</summary><div data-code="bstDelete"></div></details>
+<div class="runner" data-topic="trees" data-sub="bst-delete"></div></section>
+
+<section id="trees-avl" data-nav="AVL trees"><h2>AVL trees</h2>
+<div class="cols"><div><p>If sorted keys go into a BST, it becomes a line and searching is O(n). An <b>AVL tree</b> (Adelson-Velskii and Landis, 1962) is a BST that never lets this happen.</p><p><b>Balance factor = H<sub>L</sub> − H<sub>R</sub></b>, the height of the left subtree minus the height of the right subtree. At every node it must be +1, 0 or −1.</p></div><div>
+<h3>To insert a key</h3><ol><li>Insert it as in a normal BST.</li><li>Go up from the new leaf and work out the balance factors.</li><li>Stop at the <b>first</b> node with +2 or −2.</li><li>From that node, look at the two steps down towards the new key. They give the case.</li><li>Rotate. Then insert the next key.</li></ol></div></div>
+<div class="scroll"><table class="data"><thead><tr><th>Case</th><th>The new key is in the</th><th>Rotation</th><th>Other name</th></tr></thead><tbody><tr><td>Left of left</td><td>left side of the left child</td><td>One, to the right</td><td>LL</td></tr><tr><td>Right of right</td><td>right side of the right child</td><td>One, to the left</td><td>RR</td></tr><tr><td>Right of left</td><td>right side of the left child</td><td>Left child to the left, then the node to the right</td><td>LR</td></tr><tr><td>Left of right</td><td>left side of the right child</td><td>Right child to the right, then the node to the left</td><td>RL</td></tr></tbody></table></div>
+<div class="player" data-p="avl"></div>
+<div class="tip"><p><b>A quick check.</b> Take the unbalanced node, its child and its grandchild on the path to the new key. After the fix, the middle of the three values is on top.</p></div>
+<details class="full"><summary>AVL insert and rotations in Java</summary><div data-code="avlNode,avlRotate,avlInsert"></div></details>
+<div class="runner" data-topic="trees" data-sub="avl"></div></section>
+
+<section id="trees-btree" data-nav="B-trees"><h2>B-trees</h2>
+<div class="cols"><div><p>An <b>m-way tree</b> is a search tree in which each node can have up to m subtrees; m is the <b>order</b>. A <b>B-tree</b> is an m-way tree that is perfectly balanced.</p><ul><li>The root is a leaf, or has 2 to m subtrees.</li><li>Internal nodes have ⌈m/2⌉ to m subtrees.</li><li>All leaves are on the same level.</li><li>A leaf has ⌈m/2⌉ − 1 to m − 1 entries.</li></ul></div><div>
+<div class="scroll"><table class="data"><thead><tr><th>Order</th><th>Subtrees</th><th>Keys</th></tr></thead><tbody><tr><td>3</td><td>2 to 3</td><td>1 to 2</td></tr><tr><td>4</td><td>2 to 4</td><td>1 to 3</td></tr><tr><td>5</td><td>3 to 5</td><td>2 to 4</td></tr><tr><td>6</td><td>3 to 6</td><td>2 to 5</td></tr></tbody></table></div><p>⌈ ⌉ means round up. The root may have only one key.</p></div></div>
+<h3>To insert</h3>
+<ol class="prose"><li>Go down to the correct leaf and put the key in sorted order.</li><li>If the leaf has m keys, it overflows. Split it: the middle key moves up to the parent.</li><li>If the parent overflows, split it too. If the root splits, the tree grows one level taller.</li></ol>
+<div class="player" data-p="btree"></div>
+<div class="tip"><p><b>The middle key always moves up.</b> With an odd order there is exactly one middle key. With order 4, an overflowing node has 4 keys, so two of them are in the middle. This site moves up the left one, which is the 2nd key. Moving up the 3rd key also gives a valid B-tree, but it looks different; you can switch to it in the walkthrough.</p></div>
+<h3>To delete</h3>
+<ol class="prose"><li>If the key is in an internal node, replace it with the largest key on its left, which is in a leaf. Now the deletion is in that leaf.</li><li>If the leaf still has the minimum number of keys, stop.</li><li><b>Borrow right:</b> if the right sibling has a key to spare, the parent key comes down and the sibling’s smallest key goes up.</li><li><b>Borrow left:</b> otherwise try the left sibling in the same way, with its largest key.</li><li><b>Combine:</b> otherwise join the leaf, the parent key and a sibling into one node. Check the parent next.</li></ol>
+<div class="player" data-p="btdel"></div>
+<div class="runner" data-topic="trees" data-sub="btree"></div></section>
+
+<section id="trees-all" data-nav="All questions"><h2>Chapter test</h2><div class="runner" data-topic="trees"></div></section>
+</div></div></div>
+
+<div class="page" id="sorting" hidden>
+<div class="band"><div class="in"><h1>Sorting</h1><p>Arranging data in ascending or descending order. For each method, know the idea, be able to write the passes, and be able to write the Java.</p><p class="key"><span><i class="kp"></i>acting now</span><span><i class="kr"></i>being compared</span><span><i class="kw"></i>finished or returned</span></p></div></div>
+<div class="chap"><nav class="rail" aria-label="In this chapter"></nav><div>
+
+<section id="sorting-idea" data-nav="Kinds of sorting"><h2>Kinds of sorting</h2>
+<div class="cols"><div><ul><li><b>Internal sort:</b> all the data is in primary memory.</li><li><b>External sort:</b> primary memory holds the part being sorted; the rest is in secondary storage.</li><li><b>Stable sort:</b> items with equal keys keep their original order.</li></ul></div><div><p>When choosing a method, think about the number of items, the size of each record, the best, average and worst cases, and whether it must be stable.</p></div></div>
+<div class="scroll"><table class="data"><thead><tr><th>Method group</th><th>Idea</th><th>Sorts</th></tr></thead><tbody><tr><td>Priority queue</td><td>Pick the smallest or largest remaining item again and again</td><td>Selection, heap</td></tr><tr><td>Insert and keep</td><td>Put each item in its correct place as it arrives</td><td>Insertion, tree</td></tr><tr><td>Divide and conquer</td><td>Split into two, sort each part, join them</td><td>Quick, merge</td></tr><tr><td>Diminishing increment</td><td>Sort items that are far apart, then closer</td><td>Shell</td></tr></tbody></table></div>
+<div class="runner" data-topic="sorting" data-sub="idea"></div></section>
+
+<section id="sorting-selection" data-nav="Selection sort"><h2>Selection sort</h2>
+<ol class="prose"><li>Find the smallest item in the unsorted part.</li><li>Exchange it with the first item of the unsorted part.</li><li>That position is final. Repeat with the rest, n − 1 times.</li></ol>
+<div class="player" data-p="selection"></div>
+<div class="tip"><p>It always makes n(n − 1)/2 comparisons, even if the list is already sorted: <b>O(n²)</b> in every case. It makes at most one exchange in each pass.</p></div>
+<div class="runner" data-topic="sorting" data-sub="selection"></div></section>
+
+<section id="sorting-heap" data-nav="Heap sort"><h2>Heap sort</h2>
+<div class="cols"><div><p>A <b>heap</b> is a nearly complete binary tree in which every node is greater than or equal to its children. The largest value is the root.</p><p>It is kept in an array. From index 0, the children of i are at <b>2i + 1</b> and <b>2i + 2</b>, and the parent of i is at (i − 1)/2.</p><p>A heap is not a BST. A single child is always on the left, and the two children are in no special order.</p></div><div>
+<h3>Process 1: build the heap</h3><ol><li>Put the new item in the next free leaf, from left to right.</li><li>While it is larger than its parent, exchange them.</li></ol>
+<h3>Process 2: change to a sorted array</h3><ol><li>Exchange the root with the last leaf. That item is now final.</li><li>Move the new root down: exchange it with its <b>larger</b> child until it is not smaller.</li><li>Repeat with one item less.</li></ol></div></div>
+<div class="player" data-p="heap"></div>
+<div class="tip"><p><b>Two ways to build.</b> The slide example inserts items one by one. The slide code runs heapify from the last parent back to the root. Both give a correct heap, but sometimes not the same one, so follow the method in the question.</p></div>
+<details class="full"><summary>Heap sort in Java</summary><div data-code="heapSort,heapify,swap"></div></details>
+<div class="runner" data-topic="sorting" data-sub="heap"></div></section>
+
+<section id="sorting-insertion" data-nav="Insertion sort"><h2>Insertion sort</h2>
+<ol class="prose"><li>The first item alone is a sorted part.</li><li>Lift out the next item.</li><li>Shift every larger item in the sorted part one place to the right.</li><li>Put the item in the gap. Repeat, n − 1 passes in total.</li></ol>
+<div class="player" data-p="insertion"></div>
+<div class="tip"><p><b>Selection or insertion?</b> After pass k of selection sort, the first k items are <b>final</b>. After pass k of insertion sort, the first k + 1 items are only sorted <b>among themselves</b>. This is the usual trick in “show the array after k passes”.</p></div>
+<div class="runner" data-topic="sorting" data-sub="insertion"></div></section>
+
+<section id="sorting-treesort" data-nav="Tree sort"><h2>Tree sort</h2>
+<ol class="prose"><li>Insert every key into an empty BST.</li><li>Do an inorder traversal. The keys come out in increasing order.</li></ol>
+<div class="player" data-p="treesort"></div>
+<div class="runner" data-topic="sorting" data-sub="treesort"></div></section>
+
+<section id="sorting-quick" data-nav="Quick sort"><h2>Quick sort</h2>
+<div class="cols"><div><h3>The idea</h3><ol><li>Take the first item as the <b>pivot</b>.</li><li>Partition: smaller items go left, larger items go right. The pivot is now in its final place.</li><li>Sort the left sublist, then the right sublist, in the same way.</li><li>Stop when a sublist has fewer than two items.</li></ol></div><div>
+<h3>To partition by exchange</h3><ol><li>I moves right until it finds an item that is not smaller than the pivot.</li><li>J moves left until it finds an item that is not larger than the pivot.</li><li>If I is still to the left of J, exchange A[I] and A[J] and continue.</li><li>When they have crossed, exchange the pivot with A[J].</li></ol></div></div>
+<div class="tip"><p><b>Two partition methods.</b> The table in your slides exchanges A[I] and A[J]. The Java <code>partition()</code> in your slides copies items into a gap. The pivot lands in the same place, but the items on each side can be in a different order. Learn both: choose the method in the walkthrough, and follow the one the question asks for.</p></div>
+<div class="player" data-p="quick"></div>
+<details class="full"><summary>Quick sort in Java, as in the slides</summary><div data-code="quickSort,partition"></div></details>
+<div class="runner" data-topic="sorting" data-sub="quick"></div></section>
+
+<section id="sorting-merge" data-nav="Merge sort"><h2>Merge sort</h2>
+<div class="cols"><div><h3>Recursive, in memory</h3><ol><li>Split the list in half until each part has one item.</li><li>Merge two sorted parts: compare the two front items and take the smaller.</li><li>When one part is empty, bring down what is left of the other.</li></ol></div><div><h3>External, with three files</h3><ol><li>Distribute the runs in turn to F1 and F2.</li><li>Merge run 1 of F1 with run 1 of F2 into F3, then run 2 with run 2, and so on.</li><li>The run length doubles: 1, 2, 4, 8, … Repeat until there is one run.</li></ol></div></div>
+<div class="player" data-p="merge"></div>
+<div class="player" data-p="mfiles"></div>
+<details class="full"><summary>Merge sort in Java</summary><div data-code="mergeSort,merge"></div></details>
+<div class="runner" data-topic="sorting" data-sub="merge"></div></section>
+
+<section id="sorting-shell" data-nav="Shell sort"><h2>Shell sort</h2>
+<ol class="prose"><li>Choose a gap d. Items that are d places apart form a subfile.</li><li>Sort each subfile with insertion sort. The items stay in the positions of that subfile.</li><li>Make the gap smaller and repeat.</li><li>The last gap is 1: an ordinary insertion sort on a nearly sorted list.</li></ol>
+<div class="player" data-p="shell"></div>
+<details class="full"><summary>Shell sort in Java</summary><div data-code="shellSort,iSort"></div></details>
+<div class="runner" data-topic="sorting" data-sub="shell"></div></section>
+
+<section id="sorting-compare" data-nav="Compare them all"><h2>Compare them all</h2>
+<div class="scroll"><table class="data"><thead><tr><th>Sort</th><th>Best</th><th>Average</th><th>Worst</th><th>Extra memory</th><th>Remember</th></tr></thead><tbody>
+<tr><td>Selection</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>None</td><td>Same work every time, few exchanges</td></tr>
+<tr><td>Insertion</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>None</td><td>Best when nearly sorted; stable</td></tr>
+<tr><td>Tree</td><td>O(n log₂n)</td><td>O(n log₂n)</td><td>O(n²)</td><td>The BST</td><td>Bad for sorted input</td></tr>
+<tr><td>Heap</td><td>O(n log₂n)</td><td>O(n log₂n)</td><td>O(n log₂n)</td><td>None</td><td>No recursion needed</td></tr>
+<tr><td>Quick</td><td>O(n log₂n)</td><td>O(n log₂n)</td><td>O(n²)</td><td>Recursion stack</td><td>Fast on average; bad for sorted input with the first item as pivot</td></tr>
+<tr><td>Merge</td><td>O(n log₂n)</td><td>O(n log₂n)</td><td>O(n log₂n)</td><td>An array of n</td><td>Good for external sorting</td></tr>
+<tr><td>Shell</td><td colspan="3">Depends on the gaps; between O(n log₂n) and O(n²)</td><td>None</td><td>Improved insertion sort</td></tr>
+</tbody></table></div>
+<p class="prose">The merge method in your slides stops at once if the two halves are already in order, so on a sorted list it makes fewer comparisons than this table shows. The exam answer is still O(n log₂n).</p>
+<div class="runner" data-topic="sorting" data-sub="compare"></div></section>
+
+<section id="sorting-all" data-nav="All questions"><h2>Chapter test</h2><div class="runner" data-topic="sorting"></div></section>
+</div></div></div>
+
+<div class="page" id="exam" hidden>
+<div class="band"><div class="in"><h1>Mock exam</h1><p>A new paper each time, mixed from the chapters you choose. Section A is marked for you. For theory and coding, you compare your answer with a model and tick the points you have.</p></div></div>
+<div class="exwrap" data-exam></div>
+</div>
+
+</main>
+<noscript><p style="padding:20px">This site needs JavaScript for its walkthroughs and questions.</p></noscript>
+<script src="java.js"></script><script src="algos1.js"></script><script src="algos2.js"></script><script src="players.js"></script><script src="questions.js"></script><script src="ui.js"></script><script>UI.start();</script>
+</body></html>
