@@ -385,4 +385,10 @@ M('Which sort keeps equal items in their original order?', ['Insertion sort', 'S
 M('Which pair are both O(n²) on average?', ['Selection sort and insertion sort', 'Merge sort and heap sort', 'Quick sort and selection sort', 'Heap sort and insertion sort'], 'The O(n log₂n) group is heap, merge and, on average, quick and tree sort.');
 T('Compare quick sort and merge sort: average case, worst case and memory.', '<p>Both are O(n log₂n) on average. The worst case of quick sort is O(n²), for example on sorted data with the first item as pivot; merge sort is O(n log₂n) in every case. Quick sort works inside the array and needs only the recursion stack; merge sort needs an extra array of up to n items.</p>', ['Both O(n log₂n) on average', 'Quick sort worst case O(n²)', 'Merge sort worst case O(n log₂n)', 'Merge sort needs an extra array', 'Quick sort works in place']);
 }
+
+/* smaller lessons: move some questions to their own subtopic */
+[['intro', /step count method|1 nanosecond|1 microsecond/, 'stepcount'], ['stack', /four groups of stack|four categories of stack|toBinary|balanced\(|String reversed/, 'uses'],
+ ['linked-list', /LinkedQueue/, 'linked-queue'], ['trees', /too few keys after a deletion|delete a key from an internal|order-3 B-tree in exercise 3|borrow right, borrow left/, 'btree-delete'],
+ ['sorting', /external sorting|three-file|merge cycles/, 'merge-files']].forEach(([t, re, sub]) => QS.forEach(q => { if (q.topic === t && re.test(q.q)) q.sub = sub; }));
+QS.forEach(q => { if (q.sub === 'linked') q.sub = 'linked-stack'; });
 if (typeof module !== 'undefined') module.exports = QS;

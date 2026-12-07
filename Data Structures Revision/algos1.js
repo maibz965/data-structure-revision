@@ -95,8 +95,8 @@ DSA.linearSearch = ({list, target}) => {
 const V = 40;
 const stackCol = (cap, a, x, hot, hotS) => {
   const n = [];
-  for (let i = 0; i < cap; i++) n.push({id: 'sl' + i, k: 'slot', x, y: -i * V, w: 92, h: 36, side: i});
-  a.forEach((o, i) => n.push(tile(o.id, x, -i * V, o.t, i === hot ? hotS || 'on' : '', {w: 86, h: 32})));
+  for (let i = 0; i < cap; i++) n.push({id: 'sl' + i, k: 'slot', x, y: -i * V, w: 112, h: 36, side: i});
+  a.forEach((o, i) => n.push(tile(o.id, x, -i * V, o.t, i === hot ? hotS || 'on' : '', {w: 104, h: 30})));
   return n;
 };
 DSA.stackOps = ({cap, ops}) => {
@@ -104,7 +104,7 @@ DSA.stackOps = ({cap, ops}) => {
   const r = new Rec(['Operation', 'Stack (bottom → top)', 'Returned']);
   let a = [], C = cap;
   const show = () => a.length ? a.map(o => o.t).join(' ') : 'empty';
-  const view = (hot, s, extra) => { const n = stackCol(C, a, 0, hot, s); if (a.length) n.push({id: 'p_top', k: 'ptr', x: 52, y: -(a.length - 1) * V, t: 'top', dir: 'left'}); return n.concat(extra || []); };
+  const view = (hot, s, extra) => { const n = stackCol(C, a, 0, hot, s); if (a.length) n.push({id: 'p_top', k: 'ptr', x: 64, y: -(a.length - 1) * V, t: 'top', dir: 'left'}); return n.concat(extra || []); };
   const V0 = () => ({size: a.length, 'a.length': C});
   r.add(`An empty stack built on an array of ${b(C)} cells. size = 0 means nothing is stored yet.`, {code: 'stackNew', hl: ['new'], vars: V0(), n: view(-1), op: -1});
   (ops || []).forEach((o, oi) => {
@@ -112,8 +112,8 @@ DSA.stackOps = ({cap, ops}) => {
     if (o.op === 'push') {
       if (a.length >= 8) { add('This walkthrough stops at 8 elements so the drawing stays readable. Pop something first.', {code: 'stackPush', hl: [], vars: V0(), n: view(-1)}); return; }
       const it = {id: nid('k'), t: String(o.val).slice(0, 9)};
-      add(`${b(name)}. First test: is size (${a.length}) equal to a.length (${C})? ${a.length === C ? 'Yes, the array is full (overflow), so resize.' : 'No, there is room.'}`, {code: 'stackPush', hl: ['full'], vars: V0(), n: view(-1, '', [tile(it.id, 150, -(a.length) * V, it.t, 'on', {w: 86, h: 32})])});
-      if (a.length === C) { C *= 2; add(`Make a new array of double the size (${b(C)}) and copy the ${a.length} elements across.`, {code: 'stackPush', hl: ['old', 'double', 'copy'], vars: V0(), n: view(-1, '', [tile(it.id, 150, -(a.length) * V, it.t, 'on', {w: 86, h: 32})])}); }
+      add(`${b(name)}. First test: is size (${a.length}) equal to a.length (${C})? ${a.length === C ? 'Yes, the array is full (overflow), so resize.' : 'No, there is room.'}`, {code: 'stackPush', hl: ['full'], vars: V0(), n: view(-1, '', [tile(it.id, 180, -(a.length) * V, it.t, 'on', {w: 104, h: 30})])});
+      if (a.length === C) { C *= 2; add(`Make a new array of double the size (${b(C)}) and copy the ${a.length} elements across.`, {code: 'stackPush', hl: ['old', 'double', 'copy'], vars: V0(), n: view(-1, '', [tile(it.id, 180, -(a.length) * V, it.t, 'on', {w: 104, h: 30})])}); }
       a.push(it); r.row(name, show(), '–');
       add(`Put ${b(it.t)} at index ${b(a.length - 1)}, then size++ makes size ${b(a.length)}. ${esc(it.t)} is the new top.`, {code: 'stackPush', hl: ['put'], vars: V0(), n: view(a.length - 1), major: 1});
     } else if (o.op === 'pop' || o.op === 'peek') {
@@ -123,7 +123,7 @@ DSA.stackOps = ({cap, ops}) => {
       if (o.op === 'peek') { r.row(name, show(), t.t); add(`${b(name)} returns ${b(t.t)} from a[size − 1]. Nothing is removed and size stays ${b(a.length)}.`, {code: C2, hl: ['ret'], vars: V0(), n: view(a.length - 1, 'done'), major: 1}); return; }
       add(`${b(name)}. The stack is not empty. --size gives ${b(a.length - 1)} first, then a[${a.length - 1}] = ${b(t.t)} is taken.`, {code: C2, hl: ['take'], vars: {size: a.length - 1, 'a.length': C}, n: view(a.length - 1)});
       a.pop(); r.row(name, show(), t.t);
-      add(`Set that cell to null and return ${b(t.t)}. ${a.length ? 'The top is now ' + b(a[a.length - 1].t) + '.' : 'The stack is empty again.'}`, {code: C2, hl: ['clear', 'ret'], vars: V0(), n: view(-1, '', [tile(t.id, 150, -(a.length) * V, t.t, 'done', {w: 86, h: 32})]), major: 1});
+      add(`Set that cell to null and return ${b(t.t)}. ${a.length ? 'The top is now ' + b(a[a.length - 1].t) + '.' : 'The stack is empty again.'}`, {code: C2, hl: ['clear', 'ret'], vars: V0(), n: view(-1, '', [tile(t.id, 180, -(a.length) * V, t.t, 'done', {w: 104, h: 30})]), major: 1});
     } else { const v = o.op === 'size' ? a.length : a.length === 0; r.row(name, show(), v); add(`${b(name)} returns ${b(v)}. Nothing changes.`, {code: 'stackEmpty', hl: [o.op === 'size' ? 'size' : 'empty'], vars: V0(), n: view(-1), major: 1}); }
   });
   return r.out(a.map(o => o.t));
@@ -318,7 +318,7 @@ DSA.recur = ({fn, x, n}) => {
   const F = {sum: {code: 'sumSquares', call: k => `jumlahKuasaDua(${k}, ${n})`}, fact: {code: 'fact', call: k => `fact(${k})`}, power: {code: 'power2', call: k => `power2(${x}, ${k})`}}[fn];
   let ks = []; if (fn === 'sum') { if (isNaN(x)) throw Error('Type a whole number for m.'); if (x > n) throw Error('m must not be bigger than n.'); if (n - x > 7) throw Error('Keep n − m at 7 or less so the diagram fits.'); for (let k = x; k <= n; k++) ks.push(k); } else { if (n > 7) throw Error('Keep n at 7 or less so the diagram fits.'); if (fn === 'power' && isNaN(x)) throw Error('Type a whole number for x.'); for (let k = n; k >= 0; k--) ks.push(k); }
   const base = fn === 'sum' ? n * n : 1, L = ks.length; const body = (k, i) => i === L - 1 ? (fn === 'sum' ? `${k} * ${k}` : 'return 1') : fn === 'sum' ? `${k} * ${k} + ${F.call(k + 1)}` : fn === 'fact' ? `fact(${k - 1}) * ${k}` : `${x} * ${F.call(k - 1)}`;
-  const ret = []; const bw = fn === 'sum' ? 266 : 178; const view = (up, cur) => { const N = [], E = []; for (let i = 0; i <= up; i++) { const X = i * 40, Y = i * 62; N.push({id: 'c' + i, k: 'call', x: X, y: Y, w: bw, h: 34, t: body(ks[i], i), s: i === cur ? 'on' : ret[i] !== undefined ? 'done' : ''}); if (i) { E.push({a: 'c' + (i - 1), b: 'c' + i, ax: 30, ay: 17, bx: -10, by: -17, arrow: 1}); N.push(txt('a' + i, X + 6, Y - 27, fn === 'sum' ? 'm = ' + ks[i] : 'n = ' + ks[i], 'lbl', 'start')); } if (ret[i] !== undefined) { N.push(txt('r' + i, X - bw / 2 - (i ? 30 : 10), Y - 24, ret[i], 'retv', i ? 'middle' : 'start')); if (i) E.push({a: 'c' + i, b: 'c' + (i - 1), ax: -bw / 2, ay: 0, bx: -bw / 2 + 14, by: 17, arrow: 1, elbow: 1, s: 'ret'}); } } return {n: N, e: E}; };
+  const ret = []; const bw = fn === 'sum' ? 266 : 178; const view = (up, cur) => { const N = [], E = []; for (let i = 0; i <= up; i++) { const X = i * 40, Y = i * 62; N.push({id: 'c' + i, k: 'call', x: X, y: Y, w: bw, h: 34, t: body(ks[i], i), s: i === cur ? 'on' : ret[i] !== undefined ? 'done' : ''}); if (i) { E.push({a: 'c' + (i - 1), b: 'c' + i, ax: 30, ay: 17, bx: -10, by: -17, arrow: 1}); N.push(txt('a' + i, X + 6, Y - 27, fn === 'sum' ? 'm = ' + ks[i] : 'n = ' + ks[i], 'lbl', 'start')); } if (ret[i] !== undefined) { N.push(txt('r' + i, X - bw / 2 - (i ? 34 : 0), Y - (i ? 12 : 26), (i ? '' : 'answer: ') + ret[i], 'retv', i ? 'end' : 'start')); if (i) E.push({a: 'c' + i, b: 'c' + (i - 1), ax: -bw / 2, ay: 0, bx: -bw / 2 + 14, by: 17, arrow: 1, elbow: 1, s: 'ret'}); } } return {n: N, e: E}; };
   r.row('Call', F.call(ks[0])); let pre = '', post = '';
   for (let i = 0; i < L; i++) { const last = i === L - 1; if (!last) { if (fn === 'sum') pre += `${ks[i] ** 2} + `; else if (fn === 'fact') post = ` × ${ks[i]}` + post; else pre += `${x} × `; r.row('=', pre + (fn === 'sum' ? F.call(ks[i + 1]) : F.call(ks[i + 1])) + post); } else r.row('base', pre + base + post);
     r.add(last ? `${b(F.call(ks[i]))} reaches the ${b('base case')}. No more calls: it can answer by itself.` : `${b(F.call(ks[i]))} is not the base case. It stops and waits for ${b(F.call(ks[i + 1]))}.`, Object.assign({code: F.code, hl: [last ? 'base' : 'rec'], vars: {[fn === 'sum' ? 'm' : 'n']: ks[i], 'calls waiting': i}, major: last ? 1 : 0}, view(i, i))); }
